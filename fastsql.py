@@ -1,7 +1,7 @@
-import database as db
 from typing import Any, Optional, Union
-from sqlcipher3 import dbapi2 as sqlite3
+import sqlite3
 
+db_filename= "Database" #Nome do seu banco de dados
 
 def insert(tabela: str, colunas: tuple[str, ...], values: tuple[Any, ...]) -> str:
     """Insere um novo registro em uma tabela do banco de dados.
@@ -18,9 +18,8 @@ def insert(tabela: str, colunas: tuple[str, ...], values: tuple[Any, ...]) -> st
     Example:
         >>> insert("Cliente", ("nome", "sobrenome"), ("João", "Silva"))
     """
-    conn = sqlite3.connect(db.db_filename)
+    conn = sqlite3.connect(db_filename)
     cursor = conn.cursor()
-    cursor.execute(db.password)
 
     colunas_str = ", ".join(colunas)
     placeholders = ", ".join(["?"] * len(values))
@@ -57,9 +56,9 @@ def select(tabela: str, colunas: str, id: int) -> Union[Optional[tuple[Any, ...]
     Example:
         >>> select("Cliente", "idCliente, nome, sobrenome, cpf, telefone", 1)
     """
-    conn = sqlite3.connect(db.db_filename)
+    conn = sqlite3.connect(db_filename)
     cursor = conn.cursor()
-    cursor.execute(db.password)
+    cursor.execute(password)
 
     ID = f"id{tabela}"
     query = f"SELECT {colunas} FROM {tabela} WHERE {ID}=?"
@@ -94,9 +93,8 @@ def list(tabela: str, colunas: str) -> Union[list[tuple[Any, ...]], str]:
         >>> list("Cliente", "*")
         >>> list("Cliente", "nome, sobrenome")
     """
-    conn = sqlite3.connect(db.db_filename)
+    conn = sqlite3.connect(db_filename)
     cursor = conn.cursor()
-    cursor.execute(db.password)
 
     query = f"SELECT {colunas} FROM {tabela}"
 
@@ -132,10 +130,9 @@ def update(tabela: str, colunas: str, values: str, id: int) -> str:
     Example:
         >>> update("Cliente", "nome,sobrenome", "Enzo,Silva", 2)
     """
-    conn = sqlite3.connect(db.db_filename)
+    conn = sqlite3.connect(db_filename)
     cursor = conn.cursor()
-    cursor.execute(db.password)
-
+    
     colunas_lista = colunas.split(",")
     values_lista = values.split(",")
 
@@ -178,9 +175,8 @@ def delete(tabela: str, id: int) -> str:
     Example:
         >>> delete("Cliente", 4)
     """
-    conn = sqlite3.connect(db.db_filename)
+    conn = sqlite3.connect(db_filename)
     cursor = conn.cursor()
-    cursor.execute(db.password)
 
     ID = f"id{tabela}"
     query = f"DELETE FROM {tabela} WHERE {ID}=?"
